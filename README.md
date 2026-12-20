@@ -4,6 +4,8 @@
 much sleep you want. Bedtime works out your bedtime and reminds you with native Windows notifications as it
 gets close.
 
+**[Download Bedtime for Windows 11](https://github.com/SpeedyNabz/bedtime/releases/latest)** · [Set up your week](#set-up-your-week) · [Troubleshooting](#troubleshooting) · [Development](#development)
+
 <p align="center">
   <img src="docs/images/panel.png" width="338" alt="The Bedtime panel: tonight's bedtime, a week of wake-up times, and the sleep goal">
   &nbsp;&nbsp;
@@ -60,6 +62,14 @@ from elevated apps. If scripts are blocked, use `powershell -ExecutionPolicy Byp
 
 ## Using Bedtime
 
+### Set up your week
+
+1. Open the moon icon and click the day you need to wake up. Set its time, then copy it to weekdays or weekends if they follow the same schedule.
+2. Set your sleep goal with **−** or **+**. If Tuesday is set to 07:00 and the goal is eight hours, Monday night's bedtime is 23:00 on an ordinary night. Bedtime adjusts the clock time across a daylight-saving transition to preserve those eight elapsed hours.
+3. Open **Settings**, pick the advance reminders you want, and send a test reminder. Use **Skip tonight** when your schedule changes for one night.
+
+### Panel and tray
+
 - **Click the moon** next to the clock to open the panel. It shows tonight's bedtime, when you're up, and how long
   until bedtime. Click anywhere else, or press Esc, to close it.
 - **Wake-up times:** click a day to edit it or switch it off. The highlighted day is the one tonight's bedtime is
@@ -76,12 +86,34 @@ game or use a full-screen app. Bedtime's bedtime and "Still up?" notifications a
 still appear if you turn on **Settings › System › Notifications › Set priority notifications ›
 Show reminders, even when do not disturb is on**.
 
+## Troubleshooting
+
+| What you see | What to check |
+| --- | --- |
+| The moon is missing | Open **Bedtime** from Start and check the taskbar's hidden icon area. Use **Start with Windows** in Bedtime's settings if you want it after sign-in. |
+| Notifications are missing | Send a test reminder from **Settings**. Check Windows notification settings and the [Do Not Disturb](#do-not-disturb) setting. Launch Bedtime from your normal user session. |
+| Tonight has no bedtime | Check that the upcoming wake-up day is enabled, and that **Skip tonight** is off. |
+| A reminder was missed while the PC slept | Bedtime resumes its current schedule when the computer wakes. It skips reminders that are already past. |
+
 ## Uninstall
 
 Settings › Apps › Installed apps › Bedtime › Uninstall, or run `.\uninstall.ps1` (add `-KeepSettings` to keep
 your wake-up times).
 
 ## How it works
+
+```mermaid
+flowchart LR
+    Week["Weekly wake-up times"] --> Planner["Sleep planner"]
+    Goal["Sleep goal and time zone"] --> Planner
+    Planner --> Night["Tonight's bedtime"]
+    Night --> Panel["Tray tooltip and panel"]
+    Night --> Engine["Reminder scheduler"]
+    Activity["Clock and PC activity"] --> Engine
+    Engine --> Toast["Windows notification"]
+    Toast --> Action["Snooze or Going to bed"]
+    Action --> Engine
+```
 
 | Part | What it does |
 | --- | --- |
